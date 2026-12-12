@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PulseWatch — Cron & Heartbeat Monitoring Console</title>
+  <link rel="stylesheet" href="/kits.css">
+</head>
+<body data-kit="terminal">
+  <header class="app-header">
+    <h1>PulseWatch</h1>
+    <span class="app-sub">Cron & Heartbeat Monitoring Console</span>
+  </header>
+  <div id="panel-checks" class="panel"></div>
+  <script src="/kits.js"></script>
+  <script src="/skins.js"></script>
+  <script src="/mirror.js"></script>
+  <script>
+    (async function bootUi() {
+      const res = await fetch('/api/doors').then(r => r.json());
+      const doors = Object.fromEntries((res.doors || []).map(d => [d.name, d]));
+      window.MirrorKit.mountMirror(document.getElementById('panel-checks'), {
+        namespace: 'checks',
+        doors,
+        skin: 'tree',
+        skins: window.MirrorSkins,
+        kit: 'terminal',
+        kits: window.MirrorKits,
+      });
+    })();
+  </script>
+</body>
+</html>

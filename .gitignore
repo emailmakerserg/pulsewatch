@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+deploy/.env
+deploy/.env.*
+!deploy/.env.example
+
+# Logs & runtime artifacts
+*.log
+npm-debug.log*
+coverage/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
